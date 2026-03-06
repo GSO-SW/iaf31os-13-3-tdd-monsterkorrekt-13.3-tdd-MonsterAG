@@ -8,16 +8,29 @@ namespace MonsterAG
 {
     public class Ghost
     {
+        protected string name;
+        protected int size;
+
+
         public Ghost(string name)
         {
-            throw new NotImplementedException();
+            if (string.IsNullOrWhiteSpace(name))
+            {
+                throw new ArgumentException("Der Name eines Geistes darf nicht leer oder nur aus Leerzeichen bestehen.");
+            }
+            else
+            {
+                this.name = name;
+                this.size = 1;
+            }
+                
         }
 
         public string Name
         {
             get
             {
-                throw new NotImplementedException()();
+                return name;
             }
         }
 
@@ -25,17 +38,25 @@ namespace MonsterAG
         {
             get
             {
-                throw new NotImplementedException()();
+               return size;
             }
             set
             {
-                throw new NotImplementedException()();
+                if (value < 0)
+                {
+                    size = 0;
+                }
+                else
+                {
+                    size = value;
+                }
+                    
             }
         }
 
-        public string Haunt()
+        public virtual string Haunt()
         {
-            throw new NotImplementedException()();
+            return name + " sagt: 'Buh'";
         }
     }
 }
